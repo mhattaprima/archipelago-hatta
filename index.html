@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en" class="locked">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Archipelago Hatta — Five Paper-Cut Islands</title>
+  <meta name="theme-color" content="#F4F5F6">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314204F'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23F4F5F6' stroke-opacity='.35'/%3E%3Cpath d='M16 4.5 18.2 13.8 27.5 16 18.2 18.2 16 27.5 13.8 18.2 4.5 16 13.8 13.8z' fill='%23F4F5F6'/%3E%3Cpath d='M16 4.5 18.2 13.8 16 16 13.8 13.8z' fill='%23E0582B'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@500;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body data-mode="intro">
+  <div id="loader" aria-hidden="true">
+    <div id="deck">
+      <div class="lc" style="--sea:#168FB0;--rot:-12deg;--tx:-130%;--ty:10%"><span class="ix">01</span><span class="art"></span><b>Atelier</b></div>
+      <div class="lc" style="--sea:#3563A8;--rot:-6deg;--tx:-65%;--ty:2%"><span class="ix">02</span><span class="art"></span><b>Beacon</b></div>
+      <div class="lc" style="--sea:#4F74CC;--rot:0deg;--tx:0%;--ty:-2%"><span class="ix">03</span><span class="art"></span><b>Cinema</b></div>
+      <div class="lc" style="--sea:#6585AC;--rot:6deg;--tx:65%;--ty:2%"><span class="ix">04</span><span class="art"></span><b>Observatory</b></div>
+      <div class="lc" style="--sea:#E0582B;--rot:12deg;--tx:130%;--ty:10%"><span class="ix">05</span><span class="art"></span><b>Volcano</b></div>
+    </div>
+    <p class="cap" data-i18n="loader.cap">Charting five islands…</p>
+  </div>
+
+  <canvas id="sea" aria-hidden="true"></canvas>
+
+  <header>
+    <a id="logo" href="#chart" aria-label="archipelago.hatta, open the chart" data-i18n-aria="logo.aria">archipelago<b>.</b>hatta</a>
+    <div class="hd-tools">
+      <button type="button" id="btnLang" aria-label="Switch language to Bahasa Indonesia" title="Switch to Bahasa Indonesia">
+        <span class="lg on" data-lang="en">EN</span>
+        <span class="lg" data-lang="id">ID</span>
+      </button>
+      <button type="button" id="btnRadio" aria-expanded="false" aria-controls="radioPop" aria-label="Archipelago Radio" title="Archipelago Radio" data-i18n-aria="radio.label" data-i18n-title="radio.label">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="8" width="18" height="12" rx="2"/>
+          <path d="M7 8 15 3.5"/>
+          <circle cx="9" cy="14" r="2.6"/>
+          <path d="M14.5 12.2h3.5M14.5 15.8h3.5"/>
+        </svg>
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+      <button type="button" id="btnTheme" aria-pressed="false" aria-label="Night" title="Daytime: press for night">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <defs>
+          <mask id="thCut" maskUnits="userSpaceOnUse" x="-10" y="-10" width="60" height="60">
+            <rect x="-10" y="-10" width="60" height="60" fill="#fff"/>
+            <circle class="cut" cx="20" cy="20" r="9.8" fill="#000"/>
+          </mask>
+        </defs>
+        <g class="rays">
+          <path d="M20 1.8 22.1 7.3H17.9Z"/>
+          <path d="M20 1.8 22.1 7.3H17.9Z" transform="rotate(45 20 20)"/>
+          <path d="M20 1.8 22.1 7.3H17.9Z" transform="rotate(90 20 20)"/>
+          <path d="M20 1.8 22.1 7.3H17.9Z" transform="rotate(135 20 20)"/>
+          <path d="M20 1.8 22.1 7.3H17.9Z" transform="rotate(180 20 20)"/>
+          <path d="M20 1.8 22.1 7.3H17.9Z" transform="rotate(225 20 20)"/>
+          <path d="M20 1.8 22.1 7.3H17.9Z" transform="rotate(270 20 20)"/>
+          <path d="M20 1.8 22.1 7.3H17.9Z" transform="rotate(315 20 20)"/>
+        </g>
+        <g class="body">
+          <g mask="url(#thCut)">
+            <circle class="edge" cx="20" cy="21.6" r="9.4"/>
+            <circle class="disc" cx="20" cy="20" r="9.4"/>
+          </g>
+        </g>
+        <path class="st s1" d="M31 4.2Q31.4 7.6 34.6 8 31.4 8.4 31 11.8 30.6 8.4 27.4 8 30.6 7.6 31 4.2Z"/>
+        <path class="st s2" d="M36.2 15.2Q36.5 17.4 38.6 17.7 36.5 18 36.2 20.2 35.9 18 33.8 17.7 35.9 17.4 36.2 15.2Z"/>
+        <path class="st s3" d="M25.6 1.2Q25.8 2.8 27.3 3 25.8 3.2 25.6 4.8 25.4 3.2 23.9 3 25.4 2.8 25.6 1.2Z"/>
+      </svg>
+      </button>
+    </div>
+  </header>
+
+  <aside id="radioPop" aria-label="Archipelago Radio" data-i18n-aria="radio.label" hidden>
+    <div class="rad-hd">
+      <div>
+        <p class="ins-ey" id="radState">ARCHIPELAGO RADIO · READY</p>
+        <h2 class="rad-ti" id="radTitle">Gala Bunga Matahari</h2>
+        <p class="rad-sub" id="radArtist">Sal Priadi · Piano</p>
+      </div>
+      <button type="button" id="radClose" class="ins-close" aria-label="Close radio" data-i18n="radio.close" data-i18n-aria="radio.closeAria">Close</button>
+    </div>
+    <div class="rad-seek-wrap">
+      <div class="rad-seek" id="radSeek" role="slider" tabindex="0" aria-label="Track progress" data-i18n-aria="radio.seekAria" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <i id="radFill"></i>
+      </div>
+      <div class="rad-times"><span id="radCur">0:00</span><span id="radDur">0:00</span></div>
+    </div>
+    <div class="rad-ctrl">
+      <button type="button" id="radPrev" class="ins-chip" title="Previous track" aria-label="Previous track" data-i18n="radio.prev" data-i18n-aria="radio.prevAria" data-i18n-title="radio.prevAria">Prev</button>
+      <button type="button" id="radPlay" class="ins-primary">Play</button>
+      <button type="button" id="radNext" class="ins-chip" title="Next track" aria-label="Next track" data-i18n="radio.next" data-i18n-aria="radio.nextAria" data-i18n-title="radio.nextAria">Next</button>
+      <button type="button" id="radShuffle" class="ins-chip" aria-pressed="false" title="Shuffle" data-i18n="radio.shuffle" data-i18n-title="radio.shuffleTitle">Shuf</button>
+      <button type="button" id="radMute" class="ins-chip" aria-pressed="false" title="Mute all" data-i18n-title="radio.muteTitle">Mute</button>
+    </div>
+    <div class="rad-vol-row">
+      <label class="ins-row" for="radVol" style="flex:1"><span data-i18n="radio.volume">Volume</span><span class="val" id="radVolV">25%</span></label>
+      <button type="button" id="radSfx" class="ins-chip active" aria-pressed="true" data-i18n="radio.sfx">Sea &amp; SFX</button>
+    </div>
+    <input class="ins-range" id="radVol" type="range" min="0" max="1" step="0.02" value="0.25">
+    <ol class="rad-list" id="radList" aria-label="Playlist" data-i18n-aria="radio.playlistAria"></ol>
+  </aside>
+
+  <ol id="marks" aria-label="The five islands" data-i18n-aria="marks.aria">
+    <li><button type="button" aria-label="01 Atelier Cove" data-stop="1"></button></li>
+    <li><button type="button" aria-label="02 Beacon Point" data-stop="2"></button></li>
+    <li><button type="button" aria-label="03 Cinema Bay" data-stop="3"></button></li>
+    <li><button type="button" aria-label="04 Frost Observatory" data-stop="4"></button></li>
+    <li><button type="button" aria-label="05 Volcanic Pagoda" data-stop="5"></button></li>
+  </ol>
+  <div id="pbar" aria-hidden="true"><i></i></div>
+
+  <main>
+    <section id="start" class="stop hero" aria-label="Start">
+      <div class="hd">
+        <h1>
+          <span class="ln"><span><span data-i18n="hero.lead">This is the</span> <span class="w3" data-i18n="hero.accent">sea chart.</span></span></span>
+          <em><span class="ln"><span data-i18n="hero.sub">Five paper-cut islands, each with a diorama of its own.</span></span></em>
+        </h1>
+      </div>
+      <a class="tag" href="#atelier" data-i="0"><b>Atelier Cove</b></a>
+      <a class="tag" href="#beacon" data-i="1"><b>Beacon Point</b></a>
+      <a class="tag" href="#volcano" data-i="4"><b>Volcanic Pagoda</b></a>
+      <div class="hero-bar">
+        <a class="prompt" href="#atelier" aria-label="Scroll for the tour" data-i18n-aria="hero.tourLong">
+          <svg viewBox="0 0 18 18" aria-hidden="true"><g class="ar"><path d="M4.5 4 9 8.5 13.5 4" opacity=".45"/><path d="M4.5 9.5 9 14l4.5-4.5"/></g></svg>
+          <span class="lng" data-i18n="hero.tourLong">Scroll for the tour</span>
+          <span class="sht" aria-hidden="true" data-i18n="hero.tourShort">Tour</span>
+        </a>
+        <a class="skip" href="#credits" aria-label="See all five in a list" data-i18n-aria="hero.listLong">
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 4.5h.01M3 9h.01M3 13.5h.01M7 4.5h8M7 9h8M7 13.5h5.5"/></svg>
+          <span class="lng" data-i18n="hero.listLong">See all five in a list</span>
+          <span class="sht" data-i18n="hero.listShort">List</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="atelier" class="stop" data-side="r" aria-label="01 Atelier Cove">
+      <article class="card" data-theme="summer">
+        <div class="cb">
+          <p class="eyebrow"><span data-i18n="isl.0.ey">01 / 05 · Summer cove</span> <span class="coord">34°12′N 118°04′E</span></p>
+          <h2>Atelier Cove</h2>
+          <p class="ab"><span data-i18n="isl.0.from">paper sketch</span><span class="arr" aria-hidden="true">→</span><span data-i18n="isl.0.to">craft workshop</span></p>
+          <p class="line" data-i18n="isl.0.line">A cozy coastal cottage with a spinning windmill, timber workshop, smoking chimney, harbor crane, and moored skiff.</p>
+          <div class="acts">
+            <button type="button" class="inspect-btn" data-isle="0" data-i18n="isl.0.inspect">Inspect · Theme Studio</button>
+            <button type="button" class="sail-btn" data-isle="0" data-i18n="card.sail">Sail closer</button>
+          </div>
+          <a class="next" href="#beacon" data-i18n="isl.0.next">Next: Beacon Point</a>
+        </div>
+      </article>
+    </section>
+
+    <section id="beacon" class="stop" data-side="l" aria-label="02 Beacon Point">
+      <article class="card" data-theme="autumn">
+        <div class="cb">
+          <p class="eyebrow"><span data-i18n="isl.1.ey">02 / 05 · Autumn cliffs</span> <span class="coord">34°15′N 118°11′E</span></p>
+          <h2>Beacon Point</h2>
+          <p class="ab"><span data-i18n="isl.1.from">dark horizon</span><span class="arr" aria-hidden="true">→</span><span data-i18n="isl.1.to">guiding beam</span></p>
+          <p class="line" data-i18n="isl.1.line">A striped navy-and-paper lighthouse sweeping a night beam above a keeper’s house, bell tower, and autumn campfire.</p>
+          <div class="acts">
+            <button type="button" class="inspect-btn" data-isle="1" data-i18n="isl.1.inspect">Inspect · Morse Signal</button>
+            <button type="button" class="sail-btn" data-isle="1" data-i18n="card.sail">Sail closer</button>
+          </div>
+          <a class="next" href="#cinema" data-i18n="isl.1.next">Next: Cinema Bay</a>
+        </div>
+      </article>
+    </section>
+
+    <section id="cinema" class="stop" data-side="r" aria-label="03 Cinema Bay">
+      <article class="card" data-theme="spring">
+        <div class="cb">
+          <p class="eyebrow"><span data-i18n="isl.2.ey">03 / 05 · Spring bay</span> <span class="coord">34°22′N 118°09′E</span></p>
+          <h2>Cinema Bay</h2>
+          <p class="ab"><span data-i18n="isl.2.from">sakura light</span><span class="arr" aria-hidden="true">→</span><span data-i18n="isl.2.to">vintage lens</span></p>
+          <p class="line" data-i18n="isl.2.line">A photogenic photography pavilion crowned by a giant brass rangefinder camera, wooden tripod, Polaroid sakura arch, gallery prints, and arched bridge.</p>
+          <div class="acts">
+            <button type="button" class="inspect-btn" data-isle="2" data-i18n="isl.2.inspect">Inspect · Postcard Cam</button>
+            <button type="button" class="sail-btn" data-isle="2" data-i18n="card.sail">Sail closer</button>
+          </div>
+          <a class="next" href="#observatory" data-i18n="isl.2.next">Next: Frost Observatory</a>
+        </div>
+      </article>
+    </section>
+
+    <section id="observatory" class="stop" data-side="l" aria-label="04 Frost Observatory">
+      <article class="card" data-theme="winter">
+        <div class="cb">
+          <p class="eyebrow"><span data-i18n="isl.3.ey">04 / 05 · Winter floes</span> <span class="coord">34°24′N 117°58′E</span></p>
+          <h2>Frost Observatory</h2>
+          <p class="ab"><span data-i18n="isl.3.from">starlit sky</span><span class="arr" aria-hidden="true">→</span><span data-i18n="isl.3.to">charted orbit</span></p>
+          <p class="line" data-i18n="isl.3.line">A copper-domed observatory with a weather mast, library wing, glowing brazier, waddling penguins, and drifting ice floes.</p>
+          <div class="acts">
+            <button type="button" class="inspect-btn" data-isle="3" data-i18n="isl.3.inspect">Inspect · Sky &amp; Weather</button>
+            <button type="button" class="sail-btn" data-isle="3" data-i18n="card.sail">Sail closer</button>
+          </div>
+          <a class="next" href="#volcano" data-i18n="isl.3.next">Next: Volcanic Pagoda</a>
+        </div>
+      </article>
+    </section>
+
+    <section id="volcano" class="stop" data-side="r" aria-label="05 Volcanic Pagoda">
+      <article class="card" data-theme="volcanic">
+        <div class="cb">
+          <p class="eyebrow"><span data-i18n="isl.4.ey">05 / 05 · Obsidian peak</span> <span class="coord">34°18′N 117°56′E</span></p>
+          <h2>Volcanic Pagoda</h2>
+          <p class="ab"><span data-i18n="isl.4.from">ember &amp; stone</span><span class="arr" aria-hidden="true">→</span><span data-i18n="isl.4.to">sacred summit</span></p>
+          <p class="line" data-i18n="isl.4.line">A smoking basalt volcano beside a tiered crimson pagoda crowned by a coiled Asian dragon that takes flight across the islands.</p>
+          <div class="acts">
+            <button type="button" class="inspect-btn" data-isle="4" data-i18n="isl.4.inspect">Inspect · Dragon Cam</button>
+            <button type="button" class="sail-btn" data-isle="4" data-i18n="card.sail">Sail closer</button>
+          </div>
+          <a class="next" href="#credits" data-i18n="isl.4.next">Overview: All five islands</a>
+        </div>
+      </article>
+    </section>
+
+    <section id="credits" class="stop" aria-label="Overview">
+      <div class="credits">
+        <div class="cr-hd">
+          <div class="cr-ti">
+            <p class="cr-k" data-i18n="cr.k">Archipelago Index</p>
+            <h2 data-i18n="cr.h2">Five islands, display edition.</h2>
+            <p class="cr-tally" data-i18n="cr.tally">Drawn live in Three.js with custom paper-cut GLSL shaders · Display-only preview</p>
+          </div>
+          <svg id="crMap" class="cr-map" viewBox="0 0 100 100" aria-hidden="true" focusable="false"></svg>
+        </div>
+
+        <svg class="vh" aria-hidden="true" focusable="false">
+          <symbol id="isle" viewBox="0 0 24 24">
+            <path style="fill:var(--c1)" d="M2.4 10.8C2.6 6.3 6.6 3.1 11 3.3c2.7.1 4.1 1.7 6.3 1.5 3.4-.3 5.4 2.8 4.7 6.2-.6 2.8-3.2 3.4-2.9 6.2.3 3-2.7 5.2-6.1 4.5-2.3-.4-3.2-2-5.6-1.8C4.3 20.2 2 18 2.1 15c.1-1.7.2-2.7.3-4.2Z"/>
+            <path style="fill:var(--c2)" d="M6.2 11.1c.2-2.9 2.8-4.7 5.6-4.4 1.7.2 2.8 1.2 4.5 1.1 2.1-.1 3.2 1.8 2.4 3.8-.5 1.5-2 2-2.1 3.6-.1 1.9-2.1 3-4.3 2.4-1.5-.3-2.5-1.4-4-1.5C6.5 16 6 13.2 6.2 11.1Z"/>
+            <path style="fill:var(--c3)" d="M9.5 11.4c.1-1.5 1.4-2.4 2.8-2.2 1.2.1 2.5.7 2.6 2 .1 1.4-1.2 2.7-2.7 2.7-1.5 0-2.8-1.1-2.7-2.5Z"/>
+          </symbol>
+        </svg>
+
+        <div class="coasts">
+          <section class="coast" data-season="summer">
+            <h3><svg aria-hidden="true"><use href="#isle"/></svg><span data-i18n="cr.c0">Summer Coast</span></h3>
+            <ul>
+              <li><a class="nm" href="#atelier" data-isle="0">Atelier Cove</a><span class="host">01</span><span class="ab"><span data-i18n="isl.0.from">paper sketch</span> <span class="arr" aria-hidden="true">→</span> <span data-i18n="isl.0.to">craft workshop</span></span></li>
+            </ul>
+          </section>
+          <section class="coast" data-season="autumn">
+            <h3><svg aria-hidden="true"><use href="#isle"/></svg><span data-i18n="cr.c1">Autumn Cliffs</span></h3>
+            <ul>
+              <li><a class="nm" href="#beacon" data-isle="1">Beacon Point</a><span class="host">02</span><span class="ab"><span data-i18n="isl.1.from">dark horizon</span> <span class="arr" aria-hidden="true">→</span> <span data-i18n="isl.1.to">guiding beam</span></span></li>
+            </ul>
+          </section>
+          <section class="coast" data-season="spring">
+            <h3><svg aria-hidden="true"><use href="#isle"/></svg><span data-i18n="cr.c2">Spring Bay</span></h3>
+            <ul>
+              <li><a class="nm" href="#cinema" data-isle="2">Cinema Bay</a><span class="host">03</span><span class="ab"><span data-i18n="isl.2.from">sakura light</span> <span class="arr" aria-hidden="true">→</span> <span data-i18n="isl.2.to">vintage lens</span></span></li>
+            </ul>
+          </section>
+          <section class="coast" data-season="winter">
+            <h3><svg aria-hidden="true"><use href="#isle"/></svg><span data-i18n="cr.c3">Winter Floes</span></h3>
+            <ul>
+              <li><a class="nm" href="#observatory" data-isle="3">Frost Observatory</a><span class="host">04</span><span class="ab"><span data-i18n="isl.3.from">starlit sky</span> <span class="arr" aria-hidden="true">→</span> <span data-i18n="isl.3.to">charted orbit</span></span></li>
+            </ul>
+          </section>
+          <section class="coast" data-season="volcanic">
+            <h3><svg aria-hidden="true"><use href="#isle"/></svg><span data-i18n="cr.c4">Obsidian Peak</span></h3>
+            <ul>
+              <li><a class="nm" href="#volcano" data-isle="4">Volcanic Pagoda</a><span class="host">05</span><span class="ab"><span data-i18n="isl.4.from">ember &amp; stone</span> <span class="arr" aria-hidden="true">→</span> <span data-i18n="isl.4.to">sacred summit</span></span></li>
+            </ul>
+          </section>
+        </div>
+
+        <p class="colophon" data-i18n="cr.colophon">Visual sea-chart showcase built with procedural contour islands, cel-shaded paper architecture, stepped bathymetry, and day/night lighting.</p>
+
+        <div class="fin">
+          <a class="again" href="#start" data-i18n="cr.again">Sail again</a>
+          <button type="button" id="btnCreditsChart" class="cr-btn" data-i18n="cr.openChart">Open the chart</button>
+          <button type="button" id="btnCreditsHelm" class="cr-btn" data-i18n="cr.takeHelm">Take the helm</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="labels" aria-label="Islands"></div>
+  <div id="arrive" aria-hidden="true"><span class="t"></span></div>
+  <div id="hud" aria-hidden="true"></div>
+  <svg id="steer" aria-hidden="true"><line/><circle class="dot" r="5"/><circle class="drop" r="13"/><circle class="knob" r="13"/></svg>
+  <svg id="compass" viewBox="-30 -30 60 60" aria-hidden="true">
+    <circle class="ring" r="19"/>
+    <path class="tick" d="M19 0h-4M-19 0h4M0 19v-4"/>
+    <path class="s" d="M0 14 4 0-4 0Z"/>
+    <path class="n" d="M0-14 4 0-4 0Z"/>
+    <text y="-22.5" data-i18n="compass.n">N</text>
+  </svg>
+  <p class="hint h">
+    <span class="kb" data-i18n="hint.kb">Drag or WASD / arrows · Hold Shift for turbo · Click an island to sail there</span>
+    <span class="tc" data-i18n="hint.tc">Drag to steer, or tap an island to go there</span>
+  </p>
+
+  <div id="photoBars" data-ratio="full" aria-hidden="true"></div>
+  <div id="shutterFlash" aria-hidden="true"></div>
+  <div id="cleanBar">
+    <button type="button" id="btnCleanShoot" data-i18n="ui.shoot" hidden>Shoot</button>
+    <button type="button" id="btnShowUI" data-i18n="ui.showUI" hidden>Show UI</button>
+  </div>
+
+  <aside id="inspectPanel" aria-label="Island Inspector and Mini-Tool" data-i18n-aria="ins.aria" hidden>
+    <div class="ins-hd">
+      <div>
+        <p class="ins-ey" id="insEyebrow">01 / 05 · INSPECT 360°</p>
+        <h2 class="ins-ti" id="insTitle">Atelier Cove</h2>
+      </div>
+      <div class="ins-hd-acts">
+        <button type="button" id="insFold" class="ins-fold" aria-expanded="true" aria-label="Collapse panel" title="Collapse panel" data-i18n-aria="ins.foldAria" data-i18n-title="ins.foldAria">▾</button>
+        <button type="button" id="insClose" class="ins-close" aria-label="Exit inspect mode" data-i18n="ins.exit" data-i18n-aria="ins.exitAria">Exit</button>
+      </div>
+    </div>
+    <div class="ins-orb">
+      <button type="button" id="insZoomOut" title="Zoom out" aria-label="Zoom out" data-i18n-title="ins.zoomOut" data-i18n-aria="ins.zoomOut">−</button>
+      <button type="button" id="insZoomIn" title="Zoom in" aria-label="Zoom in" data-i18n-title="ins.zoomIn" data-i18n-aria="ins.zoomIn">+</button>
+      <button type="button" id="insSpin" data-i18n="ins.spin">Auto-orbit</button>
+      <button type="button" id="insReset" data-i18n="ins.resetCam">Reset cam</button>
+    </div>
+    <p class="ins-hint" id="insHint">Drag anywhere on water to orbit 360° · Scroll to zoom · Esc to exit</p>
+    <div id="insBody" class="ins-body"></div>
+  </aside>
+
+  <nav class="dock" aria-label="Ways to look" data-i18n-aria="dock.aria">
+    <button type="button" id="btnTour" data-i18n="dock.tour" hidden>Tour</button>
+    <button type="button" id="btnChart" data-i18n="dock.chart">Chart</button>
+    <button type="button" id="btnHelm" data-i18n="dock.helm">Take the helm</button>
+    <button type="button" id="btnList" data-i18n="dock.list">List</button>
+  </nav>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
